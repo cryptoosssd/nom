@@ -15,12 +15,42 @@
     .brand{font-weight:800;letter-spacing:.3px;color:var(--gold2)}.userbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;color:var(--muted);font-size:13px}
     main{max-width:1120px;margin:auto;padding:45px 22px 70px}.hero{text-align:center;margin:10px auto 38px;max-width:760px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800}
     h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:12px 0;color:var(--gold2);text-shadow:0 4px 24px #f4c65a35}.hero p{color:var(--muted);font-size:16px;line-height:1.6;margin:0}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}.card{background:linear-gradient(145deg,#17345fef,#0e2143f5);border:1px solid #f5ca6838;border-radius:20px;padding:22px;box-shadow:0 15px 40px #0003;display:flex;flex-direction:column;min-height:245px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#f5ca68a0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}
+    .card{background:linear-gradient(145deg,#17345fef,#0e2143f5);border:1px solid #f5ca6838;border-radius:20px;padding:22px;box-shadow:0 15px 40px #0003;display:flex;flex-direction:column;min-height:245px;transition:transform .2s,border-color .2s;overflow:hidden}
+    .card:hover{transform:translateY(-3px);border-color:#f5ca68a0}
+    /* Картинка номинации на публичной карточке — всегда есть */
+    .card-media{position:relative;width:100%;height:150px;border-radius:14px;margin-bottom:14px;overflow:hidden;border:1px solid #ffffff1f;background:#07152f}
+    .card-media img{width:100%;height:100%;object-fit:cover;display:block}
+    .card-media .fallback{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,#1c3a68,#0c1f3d)}
     .cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.emoji{font-size:34px}.status{font-size:11px;border:1px solid #ffffff25;border-radius:30px;padding:6px 9px;color:var(--muted);white-space:nowrap}.status.done{color:var(--green);border-color:#73d6a055}
     .card h2{font-size:20px;margin:14px 0 7px}.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.timer{font-size:12px;color:var(--gold2);margin-top:auto;margin-bottom:12px;line-height:1.5}
     button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:750;transition:.18s}.primary{background:linear-gradient(135deg,#ffe6a3,#eab94e);color:#18233a;box-shadow:0 5px 16px #e9b94c25}.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#ffffff12;color:var(--text);border:1px solid var(--line)}.danger{background:#8c3342;color:white}.small{padding:8px 11px;font-size:12px}.empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed #f5ca6855;border-radius:18px;color:var(--muted)}
-    .section-title{color:var(--gold2);margin:38px 0 15px;font-size:22px}.admin{margin-top:42px;padding:22px;border:1px solid #f5ca6844;background:#0b1c39e8;border-radius:18px}.admin h2{margin-top:0;color:var(--gold2)}.admin-note{color:var(--muted);font-size:13px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}.admin-card{background:#ffffff09;border:1px solid var(--line);border-radius:13px;padding:15px}.admin-card h3{margin:0 0 8px;font-size:16px}.admin-card p{color:var(--muted);font-size:12px}.admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.admin-row input,.admin-row select,.field input{width:100%;min-width:0;background:#07152f;color:white;border:1px solid #ffffff30;border-radius:9px;padding:10px;font:inherit}.admin-row .grow{flex:1;min-width:120px}.admin-row label{font-size:12px;color:var(--muted);width:100%}.option-line{font-size:13px;padding:7px 0;border-bottom:1px solid #ffffff12}.bar{height:8px;background:#ffffff16;border-radius:10px;overflow:hidden;margin:6px 0 10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#d9a83d,#ffe6a3);border-radius:10px}.muted{color:var(--muted)}.gold{color:var(--gold2)}.winner{color:var(--gold2);font-weight:800}
-    .modal-backdrop{position:fixed;inset:0;background:#020916c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10;overflow:auto}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#17345f,#0a1a36);border:1px solid #f5ca6870;border-radius:20px;padding:23px;box-shadow:0 25px 80px #0009;position:relative}.modal h2{color:var(--gold2);margin:0 35px 7px 0}.modal .sub{color:var(--muted);font-size:13px;margin:0 0 18px}.close{position:absolute;right:14px;top:12px;background:transparent;color:white;font-size:24px;padding:4px 9px}.tabs{display:flex;gap:7px;margin:15px 0}.tabs button{flex:1}.tabs .active{background:var(--gold);color:#17223a}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input{padding:12px}.error{color:#ffaaaa;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--green);font-size:13px}.choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}.choice input{accent-color:#e9bd57}.result-row{margin:15px 0}.result-head{display:flex;justify-content:space-between;gap:10px;font-size:13px}.result-head strong{color:var(--gold2)}.total{color:var(--muted);font-size:13px;margin:10px 0 18px}footer{text-align:center;color:#8fa2bf;font-size:12px;padding:0 15px 25px}
+    .section-title{color:var(--gold2);margin:38px 0 15px;font-size:22px}
+    .admin{margin-top:42px;padding:22px;border:1px solid #f5ca6844;background:#0b1c39e8;border-radius:18px}
+    .admin h2{margin-top:0;color:var(--gold2)}.admin-note{color:var(--muted);font-size:13px}
+    /* Вертикальная лесенка в админке */
+    .admin-grid{display:grid;grid-template-columns:1fr;gap:14px;margin:14px 0}
+    .admin-card{background:#ffffff09;border:1px solid var(--line);border-radius:13px;padding:15px}
+    .admin-card h3{margin:0 0 8px;font-size:16px}.admin-card p{color:var(--muted);font-size:12px}
+    .admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}
+    .admin-row input,.admin-row select,.field input{width:100%;min-width:0;background:#07152f;color:white;border:1px solid #ffffff30;border-radius:9px;padding:10px;font:inherit}
+    .admin-row .grow{flex:1;min-width:120px}.admin-row label{font-size:12px;color:var(--muted);width:100%}
+    .option-line{font-size:13px;padding:7px 0;border-bottom:1px solid #ffffff12}
+    .bar{height:8px;background:#ffffff16;border-radius:10px;overflow:hidden;margin:6px 0 10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#d9a83d,#ffe6a3);border-radius:10px}
+    .muted{color:var(--muted)}.gold{color:var(--gold2)}.winner{color:var(--gold2);font-weight:800}
+    .modal-backdrop{position:fixed;inset:0;background:#020916c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10;overflow:auto}.modal-backdrop.show{display:flex}
+    .modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#17345f,#0a1a36);border:1px solid #f5ca6870;border-radius:20px;padding:23px;box-shadow:0 25px 80px #0009;position:relative}
+    .modal h2{color:var(--gold2);margin:0 35px 7px 0}.modal .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+    .close{position:absolute;right:14px;top:12px;background:transparent;color:white;font-size:24px;padding:4px 9px}
+    .tabs{display:flex;gap:7px;margin:15px 0}.tabs button{flex:1}.tabs .active{background:var(--gold);color:#17223a}
+    .field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input{padding:12px}
+    .error{color:#ffaaaa;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--green);font-size:13px}
+    .choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}.choice input{accent-color:#e9bd57}
+    .result-row{margin:15px 0}.result-head{display:flex;justify-content:space-between;gap:10px;font-size:13px}.result-head strong{color:var(--gold2)}.total{color:var(--muted);font-size:13px;margin:10px 0 18px}
+    footer{text-align:center;color:#8fa2bf;font-size:12px;padding:0 15px 25px}
+    /* Превью картинки в админке — тоже всегда есть блок */
+    .img-preview{width:100%;height:130px;object-fit:cover;border-radius:12px;border:1px solid #ffffff1f;background:linear-gradient(135deg,#1c3a68,#0c1f3d);display:block;margin:4px 0 8px}
+    .img-preview.missing{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;padding:8px}
     @media(max-width:600px){.topbar{align-items:flex-start}.brand{font-size:13px}.userbox{font-size:11px}main{padding-top:30px}.card{min-height:220px}.admin{padding:15px}}
   </style>
 </head>
@@ -33,6 +63,7 @@
     <section id="adminSection" class="admin" hidden><h2>⚙️ Админ-панель</h2><p class="admin-note">Изменения отображаются в реальном времени. Админские действия дополнительно защищены правилами Firestore.</p>
       <h3 class="gold">Создать номинацию</h3>
       <div class="admin-row"><input id="newTitle" class="grow" placeholder="Название"><input id="newIcon" style="max-width:85px" placeholder="🎁"><input id="newDesc" class="grow" placeholder="Описание"><button id="createNom" class="primary">Создать</button></div>
+      <div class="admin-row"><input id="newImage" class="grow" placeholder="URL картинки (https://...) — обязательна для номинации"></div>
       <div id="adminNominations" class="admin-grid"></div>
       <h3 class="gold">Пользователи</h3><div id="usersList" class="admin-grid"><p class="muted">Загрузка пользователей…</p></div>
     </section>
@@ -190,6 +221,10 @@
         const done=votedCache.has(n.id);
         const finished=resultsReady(n);
         const open=nominationOpen(n);
+        // Картинка есть всегда: либо реальная, либо фолбэк с эмодзи
+        const media = n.imageUrl
+          ? `<div class="card-media"><img src="${safeText(n.imageUrl)}" alt="${safeText(n.title)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="fallback" style="display:none">${safeText(n.icon||"🎄")}</div></div>`
+          : `<div class="card-media"><div class="fallback" style="display:flex">${safeText(n.icon||"🎄")}</div></div>`;
         const timer=n.resultsAt&&!finished?`<div class="timer">⏳ До подведения итогов осталось: <b data-timer="${safeText(n.id)}">${timeLeft(n.resultsAt.toMillis())}</b></div>`:"";
         const status=done?'<span class="status done">✓ Голос отдан</span>'
           :finished?'<span class="status">Итоги опубликованы</span>'
@@ -199,7 +234,7 @@
           :done?"Посмотреть"
           :open?"Голосовать"
           :"Голосование завершено";
-        return `<article class="card"><div class="cardhead"><span class="emoji">${safeText(n.icon||"🎄")}</span>${status}</div><h2>${safeText(n.title)}</h2><p>${safeText(n.desc||"")}</p>${timer}<button class="primary" data-nom="${safeText(n.id)}" ${!finished&&!done&&!open?"disabled":""}>${label}</button></article>`;
+        return `<article class="card">${media}<div class="cardhead"><span class="emoji">${safeText(n.icon||"🎄")}</span>${status}</div><h2>${safeText(n.title)}</h2><p>${safeText(n.desc||"")}</p>${timer}<button class="primary" data-nom="${safeText(n.id)}" ${!finished&&!done&&!open?"disabled":""}>${label}</button></article>`;
       }).join("");
       $("nominations").querySelectorAll("[data-nom]").forEach(b=>b.onclick=()=>openNomination(b.dataset.nom));
     }
@@ -289,8 +324,6 @@
               if(Date.now()>=ms) throw new Error("Голосование уже завершено.");
             }
 
-            // ВАЖНО: сначала создаём голос, потом инкрементим опцию —
-            // чтобы правило options.update увидело existsAfter(votes/uid_nomId)
             tx.set(voteRef,{
               uid:currentUser.uid,
               nominationId:n.id,
@@ -320,7 +353,7 @@
       $("voteContent").innerHTML=`<div class="total">Всего голосов: <b class="gold">${total}</b></div>${leaders.length?`<p class="winner">👑 ${leaders.length>1?"Лидеры номинации:":"Победитель:"} ${leaders.map(o=>safeText(o.name)).join(", ")}</p>`:"<p class='muted'>Пока нет голосов.</p>"}${opts.map(o=>{const count=Number(o.votes||0),pct=total?count/total*100:0;return `<div class="result-row"><div class="result-head"><span>${leaders.includes(o)?"👑 ":""}${safeText(o.name)}</span><strong>${pct.toFixed(1)}% · ${count}</strong></div><div class="bar"><span style="width:${pct}%"></span></div></div>`}).join("")}`;
     }
 
-    // ===== Админка (отдельный кэш) =====
+    // ===== Админка (отдельный кэш, вертикальная лесенка, картинка у каждой номинации) =====
     function stopAdmin(){
       adminUnsubs.forEach(u=>u()); adminUnsubs=[];
       adminOptionUnsubs.forEach(u=>u()); adminOptionUnsubs=[];
@@ -336,16 +369,42 @@
         $("adminNominations").innerHTML=adminNominations.map(n=>{
           const total=(n.options||[]).reduce((s,o)=>s+Number(o.votes||0),0);
           const date=n.resultsAt?new Date(n.resultsAt.toMillis()).toISOString().slice(0,16):"";
-          return `<div class="admin-card" data-admin-nom="${safeText(n.id)}"><h3>${safeText(n.icon||"🎄")} ${safeText(n.title)}</h3><p>${total} голосов · ${n.votingOpen===false?"Закрыто":"Открыто"}${n.resultsAt?` · итоги: ${new Date(n.resultsAt.toMillis()).toLocaleString("ru-RU")}`:""}</p>${(n.options||[]).map(o=>{const pct=total?Number(o.votes||0)/total*100:0;return `<div class="option-line">${safeText(o.name)} — <b>${Number(o.votes||0)}</b> (${pct.toFixed(1)}%)<div class="bar"><span style="width:${pct}%"></span></div><button class="danger small" data-del-opt="${safeText(o.id)}">Удалить</button></div>`}).join("")}
-          <div class="admin-row"><input class="grow add-option-name" placeholder="Новый вариант"><button class="secondary small" data-add-opt>Добавить вариант</button></div>
-          <div class="admin-row"><label>Время публикации итогов</label><input type="datetime-local" class="results-date" value="${date}"></div>
-          <div class="admin-row"><button class="secondary small" data-save-time>Сохранить время</button><button class="secondary small" data-toggle>${n.votingOpen===false?"Открыть":"Закрыть"} голосование</button><button class="danger small" data-reset>Сбросить голоса</button><button class="danger small" data-del-nom>Удалить номинацию</button></div></div>`;
+          // Превью картинки — всегда блок; если нет URL, показываем заглушку
+          const imgHtml = n.imageUrl
+            ? `<img class="img-preview" src="${safeText(n.imageUrl)}" alt="Превью" onerror="this.classList.add('missing');this.alt='Картинка не загрузилась — проверьте URL'">`
+            : `<div class="img-preview missing">Картинка не задана — добавьте URL ниже</div>`;
+          return `<div class="admin-card" data-admin-nom="${safeText(n.id)}">
+            <h3>${safeText(n.icon||"🎄")} ${safeText(n.title)}</h3>
+            <p>${total} голосов · ${n.votingOpen===false?"Закрыто":"Открыто"}${n.resultsAt?` · итоги: ${new Date(n.resultsAt.toMillis()).toLocaleString("ru-RU")}`:""}</p>
+            ${imgHtml}
+            <div class="admin-row">
+              <input class="grow img-url" placeholder="URL картинки (https://...)" value="${safeText(n.imageUrl||"")}">
+              <button class="secondary small" data-save-img>Сохранить картинку</button>
+            </div>
+            ${(n.options||[]).map(o=>{const pct=total?Number(o.votes||0)/total*100:0;return `<div class="option-line">${safeText(o.name)} — <b>${Number(o.votes||0)}</b> (${pct.toFixed(1)}%)<div class="bar"><span style="width:${pct}%"></span></div><button class="danger small" data-del-opt="${safeText(o.id)}">Удалить</button></div>`}).join("")}
+            <div class="admin-row"><input class="grow add-option-name" placeholder="Новый вариант"><button class="secondary small" data-add-opt>Добавить вариант</button></div>
+            <div class="admin-row"><label>Время публикации итогов</label><input type="datetime-local" class="results-date" value="${date}"></div>
+            <div class="admin-row">
+              <button class="secondary small" data-save-time>Сохранить время</button>
+              <button class="secondary small" data-toggle>${n.votingOpen===false?"Открыть":"Закрыть"} голосование</button>
+              <button class="danger small" data-reset>Сбросить голоса</button>
+              <button class="danger small" data-del-nom>Удалить номинацию</button>
+            </div>
+          </div>`;
         }).join("")||'<p class="muted">Номинаций пока нет.</p>';
 
         $("adminNominations").querySelectorAll("[data-admin-nom]").forEach(card=>{
           const id=card.dataset.adminNom;
           const n=adminNominations.find(x=>x.id===id);
           if(!n)return;
+
+          card.querySelector("[data-save-img]").onclick=async()=>{
+            const url=card.querySelector(".img-url").value.trim();
+            if(!url){alert("Укажите URL картинки.");return}
+            try{
+              await updateDoc(doc(db,"nominations",id),{imageUrl:url});
+            }catch(e){alert(friendlyError(e))}
+          };
 
           card.querySelector("[data-add-opt]").onclick=async()=>{
             const name=card.querySelector(".add-option-name").value.trim();
@@ -448,15 +507,18 @@
 
     $("createNom").onclick=async()=>{
       const title=$("newTitle").value.trim(),icon=$("newIcon").value.trim()||"🎄",desc=$("newDesc").value.trim();
+      const imageUrl=$("newImage").value.trim();
       if(!title){alert("Введите название номинации.");return}
+      if(!imageUrl){alert("Укажите URL картинки — картинка обязательна для каждой номинации.");return}
       try{
         const s=await getDocs(collection(db,"nominations"));
         await addDoc(collection(db,"nominations"),{
           title,icon,desc,order:s.size+1,
           resultsAt:Timestamp.fromDate(new Date(Date.now()+7*86400000)),
-          votingOpen:true
+          votingOpen:true,
+          imageUrl
         });
-        $("newTitle").value=""; $("newIcon").value=""; $("newDesc").value="";
+        $("newTitle").value=""; $("newIcon").value=""; $("newDesc").value=""; $("newImage").value="";
       }catch(e){alert(friendlyError(e))}
     };
   </script>
