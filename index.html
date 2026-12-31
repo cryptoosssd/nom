@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#07152f">
+  <title>🎄 Новогодняя номинация</title>
+  <style>
+    :root{--bg:#07152f;--panel:#102448;--panel2:#142d55;--gold:#f5ca68;--gold2:#ffe6a3;--text:#f7f8fc;--muted:#b7c5dc;--line:#ffffff20;--green:#73d6a0;--red:#ff9292}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 50% -10%,#244b7d 0,#10294e 35%,#07152f 75%);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.65;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#fff 1px,transparent 1.5px);background-size:95px 95px,137px 137px;background-position:0 0,40px 50px;animation:snow 16s linear infinite;z-index:0}
+    @keyframes snow{to{background-position:0 500px,40px 650px}}
+    .tree{position:fixed;bottom:-12px;font-size:clamp(90px,18vw,220px);opacity:.13;pointer-events:none;z-index:0;filter:drop-shadow(0 0 15px #000)}.tree.left{left:-45px}.tree.right{right:-45px}
+    header,main,footer{position:relative;z-index:1}.topbar{max-width:1120px;margin:auto;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;border-bottom:1px solid var(--line)}
+    .brand{font-weight:800;letter-spacing:.3px;color:var(--gold2)}.userbox{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end;color:var(--muted);font-size:13px}
+    main{max-width:1120px;margin:auto;padding:45px 22px 70px}.hero{text-align:center;margin:10px auto 38px;max-width:760px}.eyebrow{color:var(--gold);letter-spacing:3px;text-transform:uppercase;font-size:11px;font-weight:800}
+    h1{font-size:clamp(30px,5vw,52px);line-height:1.12;margin:12px 0;color:var(--gold2);text-shadow:0 4px 24px #f4c65a35}.hero p{color:var(--muted);font-size:16px;line-height:1.6;margin:0}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:18px}.card{background:linear-gradient(145deg,#17345fef,#0e2143f5);border:1px solid #f5ca6838;border-radius:20px;padding:22px;box-shadow:0 15px 40px #0003;display:flex;flex-direction:column;min-height:245px;transition:transform .2s,border-color .2s}.card:hover{transform:translateY(-3px);border-color:#f5ca68a0}
+    .cardhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.emoji{font-size:34px}.status{font-size:11px;border:1px solid #ffffff25;border-radius:30px;padding:6px 9px;color:var(--muted);white-space:nowrap}.status.done{color:var(--green);border-color:#73d6a055}
+    .card h2{font-size:20px;margin:14px 0 7px}.card p{color:var(--muted);font-size:13px;line-height:1.5;margin:0 0 18px}.timer{font-size:12px;color:var(--gold2);margin-top:auto;margin-bottom:12px;line-height:1.5}
+    button{font:inherit;cursor:pointer;border:0;border-radius:11px;padding:11px 16px;font-weight:750;transition:.18s}.primary{background:linear-gradient(135deg,#ffe6a3,#eab94e);color:#18233a;box-shadow:0 5px 16px #e9b94c25}.primary:hover{filter:brightness(1.07);transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.secondary{background:#ffffff12;color:var(--text);border:1px solid var(--line)}.danger{background:#8c3342;color:white}.small{padding:8px 11px;font-size:12px}.empty{grid-column:1/-1;text-align:center;padding:45px 20px;border:1px dashed #f5ca6855;border-radius:18px;color:var(--muted)}
+    .section-title{color:var(--gold2);margin:38px 0 15px;font-size:22px}.admin{margin-top:42px;padding:22px;border:1px solid #f5ca6844;background:#0b1c39e8;border-radius:18px}.admin h2{margin-top:0;color:var(--gold2)}.admin-note{color:var(--muted);font-size:13px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:14px 0}.admin-card{background:#ffffff09;border:1px solid var(--line);border-radius:13px;padding:15px}.admin-card h3{margin:0 0 8px;font-size:16px}.admin-card p{color:var(--muted);font-size:12px}.admin-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:9px 0}.admin-row input,.admin-row select,.field input{width:100%;min-width:0;background:#07152f;color:white;border:1px solid #ffffff30;border-radius:9px;padding:10px;font:inherit}.admin-row .grow{flex:1;min-width:120px}.admin-row label{font-size:12px;color:var(--muted);width:100%}.option-line{font-size:13px;padding:7px 0;border-bottom:1px solid #ffffff12}.bar{height:8px;background:#ffffff16;border-radius:10px;overflow:hidden;margin:6px 0 10px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#d9a83d,#ffe6a3);border-radius:10px}.muted{color:var(--muted)}.gold{color:var(--gold2)}.winner{color:var(--gold2);font-weight:800}
+    .modal-backdrop{position:fixed;inset:0;background:#020916c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10;overflow:auto}.modal-backdrop.show{display:flex}.modal{width:min(520px,100%);max-height:90vh;overflow:auto;background:linear-gradient(150deg,#17345f,#0a1a36);border:1px solid #f5ca6870;border-radius:20px;padding:23px;box-shadow:0 25px 80px #0009;position:relative}.modal h2{color:var(--gold2);margin:0 35px 7px 0}.modal .sub{color:var(--muted);font-size:13px;margin:0 0 18px}.close{position:absolute;right:14px;top:12px;background:transparent;color:white;font-size:24px;padding:4px 9px}.tabs{display:flex;gap:7px;margin:15px 0}.tabs button{flex:1}.tabs .active{background:var(--gold);color:#17223a}.field{margin:12px 0}.field label{display:block;color:var(--muted);font-size:12px;margin-bottom:6px}.field input{padding:12px}.error{color:#ffaaaa;font-size:13px;min-height:18px;margin:8px 0}.success{color:var(--green);font-size:13px}.choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid var(--line);border-radius:12px;margin:9px 0;cursor:pointer}.choice input{accent-color:#e9bd57}.result-row{margin:15px 0}.result-head{display:flex;justify-content:space-between;gap:10px;font-size:13px}.result-head strong{color:var(--gold2)}.total{color:var(--muted);font-size:13px;margin:10px 0 18px}footer{text-align:center;color:#8fa2bf;font-size:12px;padding:0 15px 25px}
+    @media(max-width:600px){.topbar{align-items:flex-start}.brand{font-size:13px}.userbox{font-size:11px}main{padding-top:30px}.card{min-height:220px}.admin{padding:15px}}
+  </style>
+</head>
+<body>
+  <div class="tree left">🎄</div><div class="tree right">🎄</div>
+  <header><div class="topbar"><div class="brand">✦ ЗИМНЯЯ ПРЕМИЯ ✦</div><div class="userbox"><span id="userEmail">Вы не вошли</span><button id="authButton" class="secondary small">Войти</button><button id="logoutButton" class="secondary small" hidden>Выйти</button></div></div></header>
+  <main>
+    <section class="hero"><div class="eyebrow">Время чудес и признаний</div><h1>🎄 Новогодняя номинация 🎄</h1><p>Подведём итоги года вместе! Выберите номинации, отдайте свой голос и узнайте, кто заслужил праздничную корону.</p></section>
+    <section><div id="nominations" class="grid"><div class="empty">Загружаем номинации…</div></div></section>
+    <section id="adminSection" class="admin" hidden><h2>⚙️ Админ-панель</h2><p class="admin-note">Изменения отображаются в реальном времени. Админские действия дополнительно защищены правилами Firestore.</p>
+      <h3 class="gold">Создать номинацию</h3>
+      <div class="admin-row"><input id="newTitle" class="grow" placeholder="Название"><input id="newIcon" style="max-width:85px" placeholder="🎁"><input id="newDesc" class="grow" placeholder="Описание"><button id="createNom" class="primary">Создать</button></div>
+      <div id="adminNominations" class="admin-grid"></div>
+      <h3 class="gold">Пользователи</h3><div id="usersList" class="admin-grid"><p class="muted">Загрузка пользователей…</p></div>
+    </section>
+  </main>
+  <footer>Сделано с праздничным настроением ✨</footer>
+
+  <div id="authModal" class="modal-backdrop"><div class="modal"><button class="close" data-close="authModal">×</button><h2>Добро пожаловать!</h2><p class="sub">Войдите или создайте аккаунт, чтобы проголосовать.</p><div class="tabs"><button id="loginTab" class="secondary active">Вход</button><button id="registerTab" class="secondary">Регистрация</button></div><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required placeholder="name@example.com"></div><div class="field"><label for="authPassword">Пароль (не менее 6 символов)</label><input id="authPassword" type="password" minlength="6" autocomplete="current-password" required placeholder="••••••••"></div><div id="authError" class="error"></div><button id="authSubmit" class="primary" style="width:100%">Войти</button></form></div></div>
+  <div id="voteModal" class="modal-backdrop"><div class="modal"><button class="close" data-close="voteModal">×</button><h2 id="voteTitle">Голосование</h2><p id="voteDesc" class="sub"></p><div id="voteContent"></div><div id="voteMessage" class="error"></div></div></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+    import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+    import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, query, where, orderBy, onSnapshot, runTransaction, writeBatch, serverTimestamp, Timestamp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD7naSGnmVY3czJbaH4_mfsjtGjPiVpaTE",
+  authDomain: "nomi-1b5cb.firebaseapp.com",
+  projectId: "nomi-1b5cb",
+  storageBucket: "nomi-1b5cb.firebasestorage.app",
+  messagingSenderId: "336608327999",
+  appId: "1:336608327999:web:19dde3bc9b868b46b53b8a",
+  measurementId: "G-PK2Z4BEW78"
+};
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const $ = id => document.getElementById(id);
+    let currentUser = null, currentRole = "user", nominationsCache = [], optionCache = new Map(), votedCache = new Set();
+    let adminOptionUnsubs = [];
+    let authMode = "login", nominationUnsub = null, adminUnsubs = [], currentVoteNom = null, clockTimer = null;
+
+    function safeText(value){ return String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+    function showModal(id){ $(id).classList.add("show"); }
+    function hideModal(id){ $(id).classList.remove("show"); }
+    document.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click",()=>hideModal(b.dataset.close)));
+    document.querySelectorAll(".modal-backdrop").forEach(el=>el.addEventListener("click",e=>{if(e.target===el)el.classList.remove("show")}));
+    function friendlyError(error){
+      const messages={
+        "auth/email-already-in-use":"Этот email уже зарегистрирован.",
+        "auth/invalid-email":"Проверьте формат email.",
+        "auth/weak-password":"Пароль должен содержать не менее 6 символов.",
+        "auth/user-not-found":"Пользователь с таким email не найден.",
+        "auth/wrong-password":"Неверный email или пароль.",
+        "auth/invalid-credential":"Неверный email или пароль.",
+        "auth/too-many-requests":"Слишком много попыток. Попробуйте позже.",
+        "auth/network-request-failed":"Проблема с интернет-соединением.",
+        "permission-denied":"Недостаточно прав для этого действия.",
+        "already-exists":"Вы уже голосовали в этой номинации."
+      };
+      return messages[error?.code] || error?.message || "Что-то пошло не так. Попробуйте ещё раз.";
+    }
+    function setAuthMode(mode){
+      authMode=mode; $("loginTab").classList.toggle("active",mode==="login"); $("registerTab").classList.toggle("active",mode==="register");
+      $("authSubmit").textContent=mode==="login"?"Войти":"Зарегистрироваться"; $("authError").textContent="";
+      $("authPassword").autocomplete=mode==="login"?"current-password":"new-password";
+    }
+    $("loginTab").onclick=()=>setAuthMode("login"); $("registerTab").onclick=()=>setAuthMode("register");
+    $("authButton").onclick=()=>{setAuthMode("login");showModal("authModal")};
+    $("authForm").addEventListener("submit",async e=>{
+      e.preventDefault(); const email=$("authEmail").value.trim(), password=$("authPassword").value;
+      if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ $("authError").textContent="Введите корректный email.";return; }
+      if(password.length<6){$("authError").textContent="Пароль должен содержать не менее 6 символов.";return;}
+      $("authSubmit").disabled=true; $("authError").textContent="";
+      try{
+        if(authMode==="register"){
+          const credential=await createUserWithEmailAndPassword(auth,email,password);
+          await setDoc(doc(db,"users",credential.user.uid),{email:credential.user.email,createdAt:serverTimestamp(),role:"user"});
+        }else await signInWithEmailAndPassword(auth,email,password);
+        hideModal("authModal"); $("authForm").reset();
+      }catch(err){$("authError").textContent=friendlyError(err)}finally{$("authSubmit").disabled=false}
+    });
+    $("logoutButton").onclick=async()=>{try{await signOut(auth)}catch(e){alert(friendlyError(e))}};
+
+    onAuthStateChanged(auth,async user=>{
+      currentUser=user; currentRole="user"; votedCache.clear();
+      $("userEmail").textContent=user?user.email:"Вы не вошли"; $("authButton").hidden=!!user; $("logoutButton").hidden=!user;
+      if(user){
+        try{
+          const uref=doc(db,"users",user.uid), usnap=await getDoc(uref);
+          if(!usnap.exists()) await setDoc(uref,{email:user.email,createdAt:serverTimestamp(),role:"user"});
+          else currentRole=usnap.data().role==="admin"?"admin":"user";
+        }catch(e){console.error("Не удалось загрузить профиль:",e)}
+      }
+      $("adminSection").hidden=!(user&&currentRole==="admin");
+      if(user&&currentRole==="admin") startAdmin(); else stopAdmin();
+      renderNominations();
+    });
+
+    function nominationOpen(n){ return n.votingOpen!==false && (!n.resultsAt || Date.now()<n.resultsAt.toMillis()); }
+    function resultsReady(n){ return !!n.resultsAt && Date.now()>=n.resultsAt.toMillis(); }
+    function timeLeft(ts){
+      let ms=Math.max(0,ts-Date.now()), days=Math.floor(ms/86400000);ms%=86400000;
+      const hours=Math.floor(ms/3600000);ms%=3600000;const mins=Math.floor(ms/60000);
+      return `${days} дн ${hours} ч ${mins} мин`;
+    }
+    function startPublicListener(){
+      if(nominationUnsub)nominationUnsub();
+      nominationUnsub=onSnapshot(query(collection(db,"nominations"),orderBy("order","asc")),(snap)=>{
+        nominationsCache=snap.docs.map(d=>({id:d.id,...d.data()}));
+        // Варианты загружаются из подколлекций, не из массива в документе номинации.
+        Promise.all(nominationsCache.map(async n=>{
+          const os=await getDocs(query(collection(db,"nominations",n.id,"options"),orderBy("order","asc")));
+          optionCache.set(n.id,os.docs.map(d=>({id:d.id,...d.data()})));
+        })).then(renderNominations).catch(e=>{console.error(e);renderNominations()});
+      },err=>{console.error(err);$("nominations").innerHTML='<div class="empty">Не удалось загрузить номинации. Проверьте настройки Firebase и правила доступа.</div>'});
+    }
+    startPublicListener();
+    async function refreshVoted(){
+      votedCache.clear(); if(!currentUser)return;
+      await Promise.all(nominationsCache.map(async n=>{
+        try{const s=await getDoc(doc(db,"votes",`${currentUser.uid}_${n.id}`));if(s.exists())votedCache.add(n.id)}catch(e){console.warn(e)}
+      }));
+    }
+    async function renderNominations(){
+      await refreshVoted();
+      if(!nominationsCache.length){$("nominations").innerHTML='<div class="empty">🎁 Номинации скоро появятся</div>';return;}
+      $("nominations").innerHTML=nominationsCache.map(n=>{
+        const opts=optionCache.get(n.id)||[], done=votedCache.has(n.id), finished=resultsReady(n), open=nominationOpen(n);
+        const timer=n.resultsAt&&!finished?`<div class="timer">⏳ До подведения итогов осталось: <b data-timer="${safeText(n.id)}">${timeLeft(n.resultsAt.toMillis())}</b></div>`:"";
+        const status=done?'<span class="status done">✓ Голос отдан</span>':finished?'<span class="status">Итоги опубликованы</span>':!open?'<span class="status">Голосование закрыто</span>':'<span class="status">Голосование открыто</span>';
+        const label=finished||done?"Посмотреть":open?"Голосовать":"Голосование завершено";
+        return `<article class="card"><div class="cardhead"><span class="emoji">${safeText(n.icon||"🎄")}</span>${status}</div><h2>${safeText(n.title)}</h2><p>${safeText(n.desc||"")}</p>${timer}<button class="primary" data-nom="${safeText(n.id)}" ${!finished&&!done&&!open?"disabled":""}>${label}</button></article>`;
+      }).join("");
+      $("nominations").querySelectorAll("[data-nom]").forEach(b=>b.onclick=()=>openNomination(b.dataset.nom));
+    }
+    clockTimer=setInterval(()=>{
+      document.querySelectorAll("[data-timer]").forEach(el=>{
+        const n=nominationsCache.find(x=>x.id===el.dataset.timer);
+        if(n?.resultsAt)el.textContent=timeLeft(n.resultsAt.toMillis());
+      });
+      if(nominationsCache.some(n=>n.resultsAt&&Date.now()>=n.resultsAt.toMillis()))renderNominations();
+    },30000);
+
+    async function openNomination(id){
+      const n=nominationsCache.find(x=>x.id===id);if(!n)return;currentVoteNom=n;
+      if(!currentUser){$("voteTitle").textContent="Нужен вход";$("voteDesc").textContent="Войдите, чтобы проголосовать."; $("voteContent").innerHTML='<button id="openAuthFromVote" class="primary" style="width:100%">Войти или зарегистрироваться</button>';showModal("voteModal");$("openAuthFromVote").onclick=()=>{hideModal("voteModal");setAuthMode("login");showModal("authModal")};return;}
+      const voteSnap=await getDoc(doc(db,"votes",`${currentUser.uid}_${id}`));
+      const opts=optionCache.get(id)||[];
+      $("voteTitle").textContent=`${n.icon||"🎄"} ${n.title}`;$("voteDesc").textContent=n.desc||"";
+      if(resultsReady(n)){renderResults(n,opts);showModal("voteModal");return;}
+      if(voteSnap.exists()){
+        $("voteContent").innerHTML='<p class="success">✓ Ваш голос уже принят. Итоги появятся после назначенного времени.</p>';showModal("voteModal");return;
+      }
+      if(!nominationOpen(n)){
+        $("voteContent").innerHTML='<p class="muted">Голосование завершено или временно закрыто администратором.</p>';showModal("voteModal");return;
+      }
+      if(!opts.length){$("voteContent").innerHTML='<p class="muted">В этой номинации пока нет вариантов ответа.</p>';showModal("voteModal");return;}
+      $("voteMessage").textContent="";
+      $("voteContent").innerHTML=`<p class="muted">Выберите один вариант. Изменить голос после отправки нельзя.</p><form id="voteForm">${opts.map(o=>`<label class="choice"><input type="radio" name="option" value="${safeText(o.id)}" required><span>${safeText(o.name)}</span></label>`).join("")}<button class="primary" id="submitVote" style="width:100%;margin-top:12px">Отдать голос</button></form>`;
+      $("voteForm").onsubmit=async e=>{
+        e.preventDefault();const optId=new FormData(e.currentTarget).get("option");if(!optId)return;
+        const btn=$("submitVote");btn.disabled=true;$("voteMessage").textContent="Сохраняем голос…";
+        try{
+          const voteRef=doc(db,"votes",`${currentUser.uid}_${n.id}`),optRef=doc(db,"nominations",n.id,"options",optId);
+          await runTransaction(db,async tx=>{
+            const existing=await tx.get(voteRef);if(existing.exists())throw new Error("already-exists");
+            const optSnap=await tx.get(optRef);if(!optSnap.exists())throw new Error("Вариант больше не существует.");
+            const freshNom=await tx.get(doc(db,"nominations",n.id));
+            if(!freshNom.exists()||freshNom.data().votingOpen===false||(freshNom.data().resultsAt&&Date.now()>=freshNom.data().resultsAt.toMillis()))throw new Error("Голосование уже закрыто.");
+            tx.update(optRef,{votes:Number(optSnap.data().votes||0)+1});
+            tx.set(voteRef,{uid:currentUser.uid,nominationId:n.id,optionId:optId,createdAt:serverTimestamp()});
+          });
+          votedCache.add(n.id);$("voteMessage").className="success";$("voteMessage").textContent="✓ Голос принят! Спасибо за участие.";
+          btn.textContent="Голос принят";btn.disabled=true;renderNominations();
+        }catch(err){$("voteMessage").className="error";$("voteMessage").textContent=friendlyError(err);btn.disabled=false}
+      };
+      showModal("voteModal");
+    }
+    function renderResults(n,opts){
+      const total=opts.reduce((s,o)=>s+Number(o.votes||0),0),max=Math.max(0,...opts.map(o=>Number(o.votes||0)));
+      const leaders=opts.filter(o=>Number(o.votes||0)===max&&max>0);
+      $("voteContent").innerHTML=`<div class="total">Всего голосов: <b class="gold">${total}</b></div>${leaders.length?`<p class="winner">👑 ${leaders.length>1?"Лидеры номинации:":"Победитель:"} ${leaders.map(o=>safeText(o.name)).join(", ")}</p>`:"<p class='muted'>Пока нет голосов.</p>"}${opts.map(o=>{const count=Number(o.votes||0),pct=total?count/total*100:0;return `<div class="result-row"><div class="result-head"><span>${leaders.includes(o)?"👑 ":""}${safeText(o.name)}</span><strong>${pct.toFixed(1)}% · ${count}</strong></div><div class="bar"><span style="width:${pct}%"></span></div></div>`}).join("")}`;
+    }
+
+    // Админ-панель: все записи дополнительно проверяются Firestore Rules.
+    function stopAdmin(){adminUnsubs.forEach(u=>u());adminUnsubs=[];adminOptionUnsubs.forEach(u=>u());adminOptionUnsubs=[];$("adminNominations").innerHTML="";$("usersList").innerHTML="";}
+    function startAdmin(){
+      stopAdmin();
+      const renderAdminCards=()=>{
+        $("adminNominations").innerHTML=nominationsCache.map(n=>{
+          const total=n.options.reduce((s,o)=>s+Number(o.votes||0),0);
+          const date=n.resultsAt?new Date(n.resultsAt.toMillis()).toISOString().slice(0,16):"";
+          return `<div class="admin-card" data-admin-nom="${safeText(n.id)}"><h3>${safeText(n.icon||"🎄")} ${safeText(n.title)}</h3><p>${total} голосов · ${n.votingOpen===false?"Закрыто":"Открыто"}</p>${n.options.map(o=>{const pct=total?Number(o.votes||0)/total*100:0;return `<div class="option-line">${safeText(o.name)} — <b>${Number(o.votes||0)}</b> (${pct.toFixed(1)}%)<div class="bar"><span style="width:${pct}%"></span></div><button class="danger small" data-del-opt="${safeText(o.id)}">Удалить</button></div>`}).join("")}
+          <div class="admin-row"><input class="grow add-option-name" placeholder="Новый вариант"><button class="secondary small" data-add-opt>Добавить вариант</button></div>
+          <div class="admin-row"><label>Время публикации итогов</label><input type="datetime-local" class="results-date" value="${date}"></div>
+          <div class="admin-row"><button class="secondary small" data-save-time>Сохранить время</button><button class="secondary small" data-toggle>${n.votingOpen===false?"Открыть":"Закрыть"} голосование</button><button class="danger small" data-reset>Сбросить голоса</button><button class="danger small" data-del-nom>Удалить номинацию</button></div></div>`;
+        }).join("")||'<p class="muted">Номинаций пока нет.</p>';
+        $("adminNominations").querySelectorAll("[data-admin-nom]").forEach(card=>{
+          const id=card.dataset.adminNom,n=nominationsCache.find(x=>x.id===id);
+          card.querySelector("[data-add-opt]").onclick=async()=>{const name=card.querySelector(".add-option-name").value.trim();if(!name)return;try{const os=await getDocs(collection(db,"nominations",id,"options"));await addDoc(collection(db,"nominations",id,"options"),{name,votes:0,order:os.size+1})}catch(e){alert(friendlyError(e))}};
+          card.querySelectorAll("[data-del-opt]").forEach(btn=>btn.onclick=async()=>{if(!confirm("Удалить вариант и связанные с ним голоса?"))return;try{await deleteOptionAndVotes(id,btn.dataset.delOpt)}catch(e){alert(friendlyError(e))}});
+          card.querySelector("[data-save-time]").onclick=async()=>{const val=card.querySelector(".results-date").value;if(!val){alert("Укажите дату и время.");return}try{await updateDoc(doc(db,"nominations",id),{resultsAt:Timestamp.fromDate(new Date(val))})}catch(e){alert(friendlyError(e))}};
+          card.querySelector("[data-toggle]").onclick=async()=>{try{await updateDoc(doc(db,"nominations",id),{votingOpen:n.votingOpen===false})}catch(e){alert(friendlyError(e))}};
+          card.querySelector("[data-reset]").onclick=async()=>{if(confirm("Сбросить все голоса этой номинации? Пользователи смогут проголосовать заново."))try{await resetNominationVotes(id)}catch(e){alert(friendlyError(e))}};
+          card.querySelector("[data-del-nom]").onclick=async()=>{if(confirm("Удалить номинацию, варианты и связанные голоса?"))try{await deleteNomination(id,n.options)}catch(e){alert(friendlyError(e))}};
+        });
+      };
+      const unsubN=onSnapshot(query(collection(db,"nominations"),orderBy("order","asc")),snap=>{
+        adminOptionUnsubs.forEach(u=>u());adminOptionUnsubs=[];
+        nominationsCache=snap.docs.map(d=>({...d.data(),id:d.id,options:[]}));
+        if(!nominationsCache.length){renderAdminCards();return;}
+        nominationsCache.forEach(n=>{
+          const unsub=onSnapshot(query(collection(db,"nominations",n.id,"options"),orderBy("order","asc")),os=>{
+            n.options=os.docs.map(d=>({id:d.id,...d.data()}));
+            optionCache.set(n.id,n.options);
+            renderAdminCards();
+            renderNominations();
+          },e=>console.error("Admin options:",e));
+          adminOptionUnsubs.push(unsub);
+        });
+        renderAdminCards();
+      },e=>console.error("Admin nominations:",e));
+      const unsubU=onSnapshot(collection(db,"users"),snap=>{
+        $("usersList").innerHTML=snap.docs.map(d=>{const u=d.data();return `<div class="admin-card"><b>${safeText(u.email||d.id)}</b><p>Регистрация: ${u.createdAt?.toDate?u.createdAt.toDate().toLocaleString("ru-RU"):"—"}</p><p>Роль: <span class="gold">${safeText(u.role||"user")}</span></p><button class="secondary small" data-role-uid="${safeText(d.id)}" data-role="${u.role==="admin"?"user":"admin"}">${u.role==="admin"?"Снять admin":"Назначить admin"}</button></div>`}).join("");
+        $("usersList").querySelectorAll("[data-role-uid]").forEach(b=>b.onclick=async()=>{if(b.dataset.roleUid===currentUser.uid&&b.dataset.role==="user"&&!confirm("Снять роль администратора у себя?"))return;try{await updateDoc(doc(db,"users",b.dataset.roleUid),{role:b.dataset.role})}catch(e){alert(friendlyError(e))}});
+      },e=>console.error("Admin users:",e));
+      adminUnsubs=[unsubN,unsubU];
+    }
+    async function deleteOptionAndVotes(nomId,optId){
+      const qv=query(collection(db,"votes"),where("nominationId","==",nomId),where("optionId","==",optId));const s=await getDocs(qv);
+      for(let i=0;i<s.docs.length;i+=450){const batch=writeBatch(db);s.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit()}
+      await deleteDoc(doc(db,"nominations",nomId,"options",optId));
+    }
+    async function resetNominationVotes(nomId){
+      const s=await getDocs(query(collection(db,"votes"),where("nominationId","==",nomId)));
+      for(let i=0;i<s.docs.length;i+=450){const batch=writeBatch(db);s.docs.slice(i,i+450).forEach(d=>batch.delete(d.ref));await batch.commit()}
+      const os=await getDocs(collection(db,"nominations",nomId,"options"));
+      for(let i=0;i<os.docs.length;i+=450){const batch=writeBatch(db);os.docs.slice(i,i+450).forEach(d=>batch.update(d.ref,{votes:0}));await batch.commit()}
+      renderNominations();
+    }
+    async function deleteNomination(nomId,options){
+      await resetNominationVotes(nomId);
+      for(let i=0;i<options.length;i+=450){const batch=writeBatch(db);options.slice(i,i+450).forEach(o=>batch.delete(doc(db,"nominations",nomId,"options",o.id)));await batch.commit()}
+      await deleteDoc(doc(db,"nominations",nomId));
+    }
+    $("createNom").onclick=async()=>{
+      const title=$("newTitle").value.trim(),icon=$("newIcon").value.trim()||"🎄",desc=$("newDesc").value.trim();
+      if(!title){alert("Введите название номинации.");return}
+      try{const s=await getDocs(collection(db,"nominations"));await addDoc(collection(db,"nominations"),{title,icon,desc,order:s.size+1,resultsAt:Timestamp.fromDate(new Date(Date.now()+7*86400000)),votingOpen:true});$("newTitle").value="";$("newIcon").value="";$("newDesc").value=""}catch(e){alert(friendlyError(e))}
+    };
+  </script>
+</body>
+</html>
